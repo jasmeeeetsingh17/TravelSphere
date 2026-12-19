@@ -128,10 +128,20 @@
     @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-7;
   }
 
+  /* Room for the phone tab bar (BottomNav) and the iPhone home bar; none from lg up */
+  .pb-tabbar {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    @media (width >= 64rem) {
+      padding-bottom: 0;
+    }
+  }
+
 }
 
 html,
 body {
+  /* No grey flash when tapping links and buttons on phones */
+  -webkit-tap-highlight-color: transparent;
   font-family: "Figtree", sans-serif;
   background-color: var(--color-light-200);
   color: var(--color-dark-100);

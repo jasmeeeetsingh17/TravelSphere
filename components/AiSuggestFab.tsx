@@ -17,7 +17,7 @@ const AiSuggestFab = () => {
     }, []);
 
     return (
-        <Link to="/suggest" aria-label="AI Suggest: find your perfect trip" className="group fixed bottom-5 right-5 z-40 flex items-center gap-3">
+        <Link to="/suggest" aria-label="AI Suggest: find your perfect trip" className="group fixed bottom-5 right-5 z-40 hidden lg:flex items-center gap-3">
             <span
                 className={cn(
                     "relative hidden sm:block rounded-2xl rounded-br-sm bg-surface border border-light-400 shadow-lg px-4 py-2.5 text-sm text-dark-100 transition-all duration-300 origin-bottom-right",

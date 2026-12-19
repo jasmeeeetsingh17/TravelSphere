@@ -1,0 +1,21 @@
+{
+  "name": "TravelSphere",
+  "short_name": "TravelSphere",
+  "description": "Discover handpicked trips across India and build a day-by-day itinerary with AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9fbfc",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Explore trips", "url": "/travel" },
+    { "name": "AI Suggest", "url": "/suggest" },
+    { "name": "Admin dashboard", "url": "/dashboard" }
+  ]
+}

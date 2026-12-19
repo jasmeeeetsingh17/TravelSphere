@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";
-import { LayoutDashboard, Menu, X } from "lucide-react";
+import { Compass, House, LayoutDashboard, Menu, Sparkles, Tag, X } from "lucide-react";
 import ThemeToggle from "../../../components/ThemeToggle";
+import BottomNav from "../../../components/BottomNav";
 
 import { cn } from "~/lib/utils";
 import SiteFooter from "../../../components/SiteFooter";
@@ -36,7 +37,7 @@ const TravelLayout = () => {
 
 
     return (
-        <div className="bg-light-200 min-h-screen">
+        <div className="bg-light-200 min-h-screen pb-tabbar">
 
             {/* Header */}
             <header
@@ -108,10 +109,22 @@ const TravelLayout = () => {
             {/* Page Content */}
             <Outlet />
 
-            {/* AI Suggest: floating button in the bottom-right corner of the landing page */}
+            {/* AI Suggest: floating button in the bottom-right corner of the landing page (on phones it's the middle tab) */}
             {pathname === "/" && <AiSuggestFab />}
 
             <SiteFooter />
+
+            {/* Phones: app-style tab bar */}
+            <BottomNav
+                label="Main"
+                items={[
+                    { label: "Home", Icon: House, href: "/", active: pathname === "/" && hash !== "#deals" },
+                    { label: "Trips", Icon: Compass, href: "/travel", active: pathname.startsWith("/travel") },
+                    { label: "AI Suggest", Icon: Sparkles, href: "/suggest", active: pathname === "/suggest", primary: true },
+                    { label: "Deals", Icon: Tag, href: "/#deals", active: pathname === "/" && hash === "#deals" },
+                    { label: "Admin", Icon: LayoutDashboard, href: "/dashboard" },
+                ]}
+            />
         </div>
     );
 };

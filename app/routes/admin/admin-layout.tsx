@@ -39,7 +39,7 @@ const AdminLayout = () => {
       <NavItems />
     </aside>
 
-    <section className="children">
+    <section className="children pb-tabbar">
       <AdminTopbar />
       <div className="pt-6 lg:pt-8">
         {switching ? <AdminPageSkeleton /> : <Outlet />}

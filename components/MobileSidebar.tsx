@@ -1,17 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Menu, X } from "lucide-react";
+import { CalendarCheck, LayoutDashboard, Map, Menu, Sparkles, X } from "lucide-react";
+import { useAdminFeed } from "~/lib/admin-feed";
 import { cn } from "~/lib/utils";
+import BottomNav from "./BottomNav";
 import NavItems from "./NavItems";
 
-/** Top bar with a slide-in drawer, used below the lg breakpoint. */
+/** Top bar with a slide-in drawer and an app-style tab bar, used below the lg breakpoint. */
 const MobileSidebar = () => {
     const [open, setOpen] = useState(false);
     const { pathname } = useLocation();
+    const { bookings } = useAdminFeed();
+    const pending = bookings.filter((b) => b.status === "Pending").length;
 
     useEffect(() => setOpen(false), [pathname]);
 
     return (
+        <>
         <div className="lg:hidden sticky top-0 z-40">
             <header className="flex items-center justify-between bg-surface/90 backdrop-blur border-b border-light-400 px-4 h-16">
                 <Link to="/dashboard" className="flex items-center gap-2">
@@ -47,6 +52,19 @@ const MobileSidebar = () => {
                 <NavItems handleClick={() => setOpen(false)} />
             </aside>
         </div>
+
+        {/* Phones: app-style tab bar; "More" opens the full menu above */}
+        <BottomNav
+            label="Admin"
+            items={[
+                { label: "Dashboard", Icon: LayoutDashboard, href: "/dashboard", active: pathname === "/dashboard" },
+                { label: "Bookings", Icon: CalendarCheck, href: "/bookings", active: pathname.startsWith("/bookings"), badge: pending },
+                { label: "AI Planner", Icon: Sparkles, href: "/trips/create", active: pathname === "/trips/create", primary: true },
+                { label: "Trips", Icon: Map, href: "/trips", active: pathname.startsWith("/trips") && pathname !== "/trips/create" },
+                { label: "More", Icon: Menu, onClick: () => setOpen(true), active: open || /^\/(analytics|all-users|account)/.test(pathname) },
+            ]}
+        />
+        </>
     );
 };
 

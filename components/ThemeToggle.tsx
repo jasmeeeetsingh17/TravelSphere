@@ -5,6 +5,10 @@ import { cn } from "~/lib/utils";
 /** Same key as public/theme.js, which applies the saved theme before the page paints. */
 const KEY = "ts-theme";
 
+/** Keeps the phone's status bar the same colour as the app. */
+const setStatusBar = (dark: boolean) =>
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#141a2c" : "#ffffff");
+
 /** Sun / moon button that switches between light and dark mode and remembers the choice. */
 const ThemeToggle = ({ className }: { className?: string }) => {
     const [dark, setDark] = useState(false);
@@ -18,6 +22,7 @@ const ThemeToggle = ({ className }: { className?: string }) => {
         }
         const isDark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", isDark);
+        setStatusBar(isDark);
         setDark(isDark);
     }, []);
 
@@ -31,6 +36,7 @@ const ThemeToggle = ({ className }: { className?: string }) => {
             setTimeout(() => root.classList.remove("theme-switching"), 350);
         }
         root.classList.toggle("dark", next);
+        setStatusBar(next);
         try {
             localStorage.setItem(KEY, next ? "dark" : "light");
         } catch {
