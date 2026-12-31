@@ -9,5 +9,3 @@
 .env*.local
 # Local Claude Code settings
 /.claude/
-# Local PostgreSQL (PGlite) files
-/.data/
