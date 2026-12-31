@@ -1,31 +1,43 @@
-import { type RouteConfig, index, layout, route } from "@react-router/dev/routes";
+import { type RouteConfig, index, layout, prefix, route } from "@react-router/dev/routes";
 
 export default [
-    route('sign-in', 'routes/root/sign-in.tsx'),
-    route('api/create-trip', 'routes/api/create-trip.ts'),
-    route('api/admin', 'routes/api/admin.ts'),
-    route('api/book', 'routes/api/book.ts'),
-    route('api/suggest', 'routes/api/suggest.ts'),
-
-    // Public showcase site (dummy data, no sign-in needed)
-    layout("routes/root/travel-layout.tsx", [
-        index('routes/root/travel-page.tsx'),
-        route('travel', 'routes/root/travel-trips.tsx'),
-        route('travel/:tripId', 'routes/root/travel-trip-detail.tsx'),
-        route('suggest', 'routes/root/ai-suggest.tsx'),
-        route('*', 'routes/root/not-found.tsx'),
+    // Traveller site
+    layout("routes/site/layout.tsx", [
+        index("routes/site/home.tsx"),
+        route("trips", "routes/site/trips.tsx"),
+        route("trips/:slug", "routes/site/trip.tsx"),
+        route("suggest", "routes/site/suggest.tsx"),
+        route("book/:departureId", "routes/site/book.tsx"),
+        route("login", "routes/auth/login.tsx"),
+        route("register", "routes/auth/register.tsx"),
+        layout("routes/account/layout.tsx", prefix("account", [
+            index("routes/account/bookings.tsx"),
+            route("saved", "routes/account/saved.tsx"),
+            route("profile", "routes/account/profile.tsx"),
+        ])),
+        route("account/bookings/:reference", "routes/account/booking.tsx"),
     ]),
+    route("saved", "routes/site/save-trip.ts"),
+    route("logout", "routes/auth/logout.ts"),
 
-    // Admin panel (admins only, real Appwrite data)
-    layout("routes/admin/admin-layout.tsx", [
-        route("dashboard", "routes/admin/dashboard.tsx"),
+    // Staff panel. The layout's middleware checks for an admin before any of these run.
+    route("admin/login", "routes/auth/admin-login.tsx"),
+    layout("routes/admin/layout.tsx", prefix("admin", [
+        index("routes/admin/dashboard.tsx"),
         route("analytics", "routes/admin/analytics.tsx"),
-        route("all-users", "routes/admin/all-users.tsx"),
-        route("trips", "routes/admin/trips.tsx"),
-        route("trips/create", "routes/admin/create-trip.tsx"),
-        route("trips/:tripId", "routes/admin/trip-detail.tsx"),
-        route("trips/:tripId/edit", "routes/admin/edit-trip.tsx"),
         route("bookings", "routes/admin/bookings.tsx"),
-        route("account", "routes/admin/account.tsx"),
-    ]),
+        route("bookings/new", "routes/admin/booking-new.tsx"),
+        route("bookings/export", "routes/admin/bookings-export.ts"),
+        route("bookings/:id", "routes/admin/booking.tsx"),
+        route("departures", "routes/admin/departures.tsx"),
+        route("departures/:id", "routes/admin/departure.tsx"),
+        route("trips", "routes/admin/trips.tsx"),
+        route("trips/new", "routes/admin/trip-new.tsx"),
+        route("trips/:id", "routes/admin/trip-edit.tsx"),
+        route("people", "routes/admin/people.tsx"),
+        route("reviews", "routes/admin/reviews.tsx"),
+    ])),
+
+    // Addresses from the earlier version of the site
+    route("travel/:slug?", "routes/site/old-links.ts"),
 ] satisfies RouteConfig;

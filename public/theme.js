@@ -6,5 +6,5 @@ try {
 // Match the phone's status bar to the theme
 document.addEventListener("DOMContentLoaded", function () {
   var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute("content", document.documentElement.classList.contains("dark") ? "#141a2c" : "#ffffff");
+  if (m) m.setAttribute("content", document.documentElement.classList.contains("dark") ? "#122325" : "#ffffff");
 });

@@ -18,5 +18,9 @@ FROM node:24-alpine
 COPY ./package.json package-lock.json /app/
 COPY --from=production-dependencies-env /app/node_modules /app/node_modules
 COPY --from=build-env /app/build /app/build
+# SQL migrations, applied on start when the built-in database is used
+COPY ./drizzle /app/drizzle
 WORKDIR /app
+# Without DATABASE_URL, data is kept here. Mount a volume so it survives a new container.
+VOLUME /app/.data
 CMD ["npm", "run", "start"]
