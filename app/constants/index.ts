@@ -1,8 +1,4 @@
-/**
- * All fixed values the app uses in one place: form options, Indian states, prices and the
- * choices offered by the AI Trip Planner and AI Suggest.
- * (The sample trips for the public site live in dummyTrips.ts because they are data, not settings.)
- */
+/** Fixed values used across the app: form options, Indian states, prices and the AI planner. */
 
 /* ---------------- Trip options ---------------- */
 
@@ -43,15 +39,8 @@ export const fitsLength = (days: number, len: TripLength) =>
 /** Rough cost per person per day in rupees (stay, food, local travel, activities). */
 export const DAILY_COST: Record<string, number> = { Budget: 2500, "Mid-range": 5000, Luxury: 12000, Premium: 20000 };
 
-/** People counted for the price of each group type. */
+/** Usual party size for each group type. Used to turn the demo catalogue's group prices into per-person prices. */
 export const GROUP_SIZE: Record<string, number> = { Solo: 1, Couple: 2, Family: 4, Friends: 3, Business: 2 };
-
-export const BUDGET_NOTES: Record<string, string> = {
-    Budget: "Hostels, trains, street food",
-    "Mid-range": "3-star stays, cabs",
-    Luxury: "5-star hotels, private tours",
-    Premium: "Palace stays, the very best",
-};
 
 /* ---------------- Indian states ---------------- */
 
@@ -90,19 +79,6 @@ export const STATE_IMAGES: Record<string, string> = {
 export const TRIP_IMAGES = Array.from({ length: 15 }, (_, i) => `/assets/images/${i + 1}.jpg`);
 
 /* ---------------- AI Trip Planner (admin) ---------------- */
-
-export const POPULAR_STATES = ["Rajasthan", "Kerala", "Goa", "Himachal Pradesh", "Ladakh", "Jammu and Kashmir"];
-
-/** One-click starting points for the planner. */
-export const PLANNER_IDEAS = [
-    { label: "Goa weekend with friends", state: "Goa", days: 3, group: "Friends", style: "Relaxed", budget: "Mid-range", interests: ["Beaches & Water Activities", "Nightlife & Bars", "Food & Culinary"] },
-    { label: "Kerala family holiday", state: "Kerala", days: 6, group: "Family", style: "Nature & Outdoors", budget: "Mid-range", interests: ["Beaches & Water Activities", "Local Experiences", "Food & Culinary"] },
-    { label: "Royal Rajasthan for couples", state: "Rajasthan", days: 5, group: "Couple", style: "Luxury", budget: "Luxury", interests: ["Historical Sites", "Photography Spots", "Shopping"] },
-    { label: "Ladakh road adventure", state: "Ladakh", days: 7, group: "Friends", style: "Adventure", budget: "Mid-range", interests: ["Hiking & Nature Walks", "Photography Spots"] },
-    { label: "Varanasi spiritual trip", state: "Uttar Pradesh", days: 3, group: "Solo", style: "Spiritual", budget: "Budget", interests: ["Temples & Spiritual Sites", "Local Experiences"] },
-];
-
-export const PLANNER_STEPS = ["Picking the best places", "Planning each day", "Checking the weather", "Working out the price"];
 
 /** Longest "anything else?" note sent to the AI. */
 export const NOTES_MAX = 300;
